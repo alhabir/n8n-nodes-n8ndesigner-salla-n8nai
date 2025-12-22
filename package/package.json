@@ -1,0 +1,60 @@
+{
+  "name": "n8n-nodes-n8ndesigner-salla-n8nai",
+  "version": "0.3.158",
+  "description": "Receive and handle Salla webhook events routed through N8N Designer with support for multi-endpoint workflows and event-based routing",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**",
+    "assets/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "n8n-community-node",
+    "n8n",
+    "salla",
+    "ecommerce",
+    "n8ndesigner",
+    "salla-nodes",
+    "n8nai",
+    "n8n-salla",
+    "n8n-designer"
+  ],
+  "homepage": "https://n8ndesigner.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alhabir/n8n-nodes-n8ndesigner-salla-n8nai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alhabir/n8n-nodes-n8ndesigner-salla-n8nai/issues"
+  },
+  "author": "N8NDesigner",
+  "scripts": {
+    "build": "echo \"Skipping build; dist already compiled\"",
+    "pack:check": "npm pack --dry-run && tar -tf $(ls -1t n8n-nodes-salla-n8nai-*.tgz | head -n1)",
+    "publish:public": "npm publish --access public"
+  },
+  "dependencies": {
+    "n8n-workflow": "^1.116.0"
+  },
+  "n8n": {
+    "nodes": [
+      "dist/nodes/Actions/SallaActions.node.js",
+      "dist/nodes/Orders/UpdateOrderStatus.node.js",
+      "dist/nodes/Customers/DeleteCustomer.node.js",
+      "dist/nodes/Triggers/OrderStatusUpdatedTrigger.node.js",
+      "dist/nodes/Triggers/CustomerCreatedTrigger.node.js",
+      "dist/nodes/Triggers/SallaTriggers.node.js",
+      "dist/nodes/Triggers/SallaTrigger.node.js"
+    ],
+    "credentials": [
+      "dist/credentials/SallaActionsApi.credentials.js"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
