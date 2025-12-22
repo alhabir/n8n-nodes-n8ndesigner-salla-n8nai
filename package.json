@@ -1,0 +1,47 @@
+{
+  "name": "n8n-nodes-salla-n8nai",
+  "version": "0.3.158",
+  "description": "Salla nodes for n8n (Actions + Triggers)",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**",
+    "assets/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "n8n-community-node",
+    "n8n",
+    "salla",
+    "ecommerce"
+  ],
+  "author": "N8NDesigner",
+  "scripts": {
+    "build": "echo \"Skipping build; dist already compiled\"",
+    "pack:check": "npm pack --dry-run && tar -tf $(ls -1t n8n-nodes-salla-n8nai-*.tgz | head -n1)",
+    "publish:public": "npm publish --access public"
+  },
+  "dependencies": {
+    "n8n-workflow": "^1.116.0"
+  },
+  "n8n": {
+    "nodes": [
+      "dist/nodes/Actions/SallaActions.node.js",
+      "dist/nodes/Orders/UpdateOrderStatus.node.js",
+      "dist/nodes/Customers/DeleteCustomer.node.js",
+      "dist/nodes/Triggers/OrderStatusUpdatedTrigger.node.js",
+      "dist/nodes/Triggers/CustomerCreatedTrigger.node.js",
+      "dist/nodes/Triggers/SallaTriggers.node.js",
+      "dist/nodes/Triggers/SallaTrigger.node.js"
+    ],
+    "credentials": [
+      "dist/credentials/SallaActionsApi.credentials.js"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
