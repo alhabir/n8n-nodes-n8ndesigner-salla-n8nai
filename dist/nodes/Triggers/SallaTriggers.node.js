@@ -156,7 +156,8 @@ class SallaTriggers {
             group: ["trigger"],
             version: 1,
             icon: "file:assets/salla-logo.svg",
-            description: "Receive Salla webhook events forwarded by N8NProxy.",
+            description:
+                "Receive and handle Salla webhook events routed through N8N Designer with support for multi-endpoint workflows and event-based routing",
             subtitle: '={{$parameter["eventName"]}}',
             defaults: {
                 name: "Salla Triggers (Legacy)",
