@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -7651,11 +7651,23 @@ function formatResponseItems(response, returnMode) {
     ];
   }
   const data = response.data;
+  // Build metadata object for list responses
+  const buildSallaMeta = () => ({
+    status: response.status,
+    ok: response.ok,
+    pagination: response.raw?.pagination ?? response.pagination ?? undefined
+  });
+  // Detect list response: data is an array
   if (Array.isArray(data)) {
+    const meta = buildSallaMeta();
     if (data.length === 0) {
-      return [];
+      // Return meta-only item so downstream nodes still execute
+      return [{ __sallaMeta: meta, __isEmpty: true }];
     }
-    return data.map((entry) => entry && typeof entry === "object" ? entry : { value: entry });
+    return data.map((record) => {
+      const item = record && typeof record === "object" ? record : { value: record };
+      return { ...item, __sallaMeta: meta };
+    });
   }
   if (data && typeof data === "object") {
     return [data];
@@ -7987,6 +7999,5 @@ var SallaActions = class {
 0 && (module.exports = {
   SallaActions
 });
-
 
 
