@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-n8ndesigner-salla-n8nai",
-  "version": "0.3.161",
+  "version": "0.3.162",
   "description": "Salla nodes for n8n (Actions + Triggers)",
   "license": "MIT",
   "type": "commonjs",
@@ -31,11 +31,6 @@
   "n8n": {
     "nodes": [
       "dist/nodes/Actions/SallaActions.node.js",
-      "dist/nodes/Orders/UpdateOrderStatus.node.js",
-      "dist/nodes/Customers/DeleteCustomer.node.js",
-      "dist/nodes/Triggers/OrderStatusUpdatedTrigger.node.js",
-      "dist/nodes/Triggers/CustomerCreatedTrigger.node.js",
-      "dist/nodes/Triggers/SallaTriggers.node.js",
       "dist/nodes/Triggers/SallaTrigger.node.js"
     ],
     "credentials": [
