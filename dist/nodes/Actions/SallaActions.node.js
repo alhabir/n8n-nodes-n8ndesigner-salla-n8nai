@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -3352,6 +3352,223 @@ function patchListAffiliateLinksUI() {
     dynamicProperties.push(definition);
   }
 }
+function patchListCitiesAdditionalFields() {
+  const operationKey = "locations_cities_listCities";
+  const additionalFieldsName = `${operationKey}AdditionalFields`;
+  const additionalFields = dynamicProperties.find((property) => property?.name === additionalFieldsName);
+  if (!additionalFields || !Array.isArray(additionalFields.options)) {
+    return;
+  }
+  const internalOptions = [
+    {
+      displayName: "Return All",
+      name: "returnAll",
+      type: "boolean",
+      default: false,
+      description: "Internal: fetch all pages up to Limit when Page is empty (not sent to Salla)."
+    },
+    {
+      displayName: "Limit",
+      name: "limit",
+      type: "number",
+      default: 1000,
+      description: "Internal: max total items when Return All is enabled (hard cap 3000). Not sent to Salla.",
+      typeOptions: {
+        minValue: 1,
+        maxValue: 3e3
+      }
+    }
+  ];
+  internalOptions.forEach((definition) => {
+    const existingIndex = additionalFields.options.findIndex((opt) => opt?.name === definition.name);
+    if (existingIndex >= 0) {
+      additionalFields.options[existingIndex] = { ...additionalFields.options[existingIndex], ...definition };
+    } else {
+      additionalFields.options.push(definition);
+    }
+  });
+}
+function patchListAbandonedCartsAdditionalFields() {
+  const operationKey = "carts_abandonedCarts_listAbandonedCarts";
+  const additionalFieldsName = `${operationKey}AdditionalFields`;
+  const additionalFields = dynamicProperties.find((property) => property?.name === additionalFieldsName);
+  if (!additionalFields || !Array.isArray(additionalFields.options)) {
+    return;
+  }
+  const internalOptions = [
+    {
+      displayName: "Return All",
+      name: "returnAll",
+      type: "boolean",
+      default: false,
+      description: "Fetch multiple pages automatically. For large datasets, use Limit to avoid heavy requests."
+    },
+    {
+      displayName: "Limit",
+      name: "limit",
+      type: "number",
+      default: 1000,
+      description: "Internal: max total items when Return All is enabled (hard cap 3000). Not sent to Salla.",
+      typeOptions: {
+        minValue: 1,
+        maxValue: 3e3
+      }
+    }
+  ];
+  internalOptions.forEach((definition) => {
+    const existingIndex = additionalFields.options.findIndex((opt) => opt?.name === definition.name);
+    if (existingIndex >= 0) {
+      additionalFields.options[existingIndex] = { ...additionalFields.options[existingIndex], ...definition };
+    } else {
+      additionalFields.options.push(definition);
+    }
+  });
+}
+function patchListProductsAdditionalFields() {
+  const operationKey = "products_core_listProducts";
+  const additionalFieldsName = `${operationKey}AdditionalFields`;
+  const additionalFields = dynamicProperties.find((property) => property?.name === additionalFieldsName);
+  if (!additionalFields || !Array.isArray(additionalFields.options)) {
+    return;
+  }
+  const internalOptions = [
+    {
+      displayName: "Return All",
+      name: "returnAll",
+      type: "boolean",
+      default: false,
+      description: "Internal: fetch multiple pages safely when Page is empty. Not sent to Salla."
+    },
+    {
+      displayName: "Limit",
+      name: "limit",
+      type: "number",
+      default: 1000,
+      description: "Internal: max total items when Return All is enabled (hard cap 3000). Not sent to Salla.",
+      typeOptions: {
+        minValue: 1,
+        maxValue: 3e3
+      }
+    }
+  ];
+  internalOptions.forEach((definition) => {
+    const existingIndex = additionalFields.options.findIndex((opt) => opt?.name === definition.name);
+    if (existingIndex >= 0) {
+      additionalFields.options[existingIndex] = { ...additionalFields.options[existingIndex], ...definition };
+    } else {
+      additionalFields.options.push(definition);
+    }
+  });
+}
+function patchListCustomersAdditionalFields() {
+  const operationKey = "customers_core_listCustomers";
+  const additionalFieldsName = `${operationKey}AdditionalFields`;
+  const additionalFields = dynamicProperties.find((property) => property?.name === additionalFieldsName);
+  if (!additionalFields || !Array.isArray(additionalFields.options)) {
+    return;
+  }
+  const internalOptions = [
+    {
+      displayName: "Return All",
+      name: "returnAll",
+      type: "boolean",
+      default: false,
+      description: "Internal: fetch multiple pages safely when Page is empty. Not sent to Salla."
+    },
+    {
+      displayName: "Limit",
+      name: "limit",
+      type: "number",
+      default: 1000,
+      description: "Internal: max total items when Return All is enabled (hard cap 3000). Not sent to Salla.",
+      typeOptions: {
+        minValue: 1,
+        maxValue: 3e3
+      }
+    }
+  ];
+  internalOptions.forEach((definition) => {
+    const existingIndex = additionalFields.options.findIndex((opt) => opt?.name === definition.name);
+    if (existingIndex >= 0) {
+      additionalFields.options[existingIndex] = { ...additionalFields.options[existingIndex], ...definition };
+    } else {
+      additionalFields.options.push(definition);
+    }
+  });
+}
+function patchListOrdersAdditionalFields() {
+  const operationKey = "orders_core_listOrders";
+  const additionalFieldsName = `${operationKey}AdditionalFields`;
+  const additionalFields = dynamicProperties.find((property) => property?.name === additionalFieldsName);
+  if (!additionalFields || !Array.isArray(additionalFields.options)) {
+    return;
+  }
+  const internalOptions = [
+    {
+      displayName: "Return All",
+      name: "returnAll",
+      type: "boolean",
+      default: false,
+      description: "Internal: fetch multiple pages safely when Page is empty. Not sent to Salla."
+    },
+    {
+      displayName: "Limit",
+      name: "limit",
+      type: "number",
+      default: 1000,
+      description: "Internal: max total items when Return All is enabled (hard cap 3000). Not sent to Salla.",
+      typeOptions: {
+        minValue: 1,
+        maxValue: 3e3
+      }
+    }
+  ];
+  internalOptions.forEach((definition) => {
+    const existingIndex = additionalFields.options.findIndex((opt) => opt?.name === definition.name);
+    if (existingIndex >= 0) {
+      additionalFields.options[existingIndex] = { ...additionalFields.options[existingIndex], ...definition };
+    } else {
+      additionalFields.options.push(definition);
+    }
+  });
+}
+function patchListPagedAdditionalFieldsForOps(operationKeys) {
+  const internalOptions = [
+    {
+      displayName: "Return All",
+      name: "returnAll",
+      type: "boolean",
+      default: false,
+      description: "Internal: when enabled, the node will auto-fetch pages until Limit/hard cap. Not sent to Salla."
+    },
+    {
+      displayName: "Limit",
+      name: "limit",
+      type: "number",
+      default: 1000,
+      description: "Internal: max total items when Return All is enabled (hard cap 3000). Not sent to Salla.",
+      typeOptions: {
+        minValue: 1,
+        maxValue: 3e3
+      }
+    }
+  ];
+  operationKeys.forEach((operationKey) => {
+    const additionalFieldsName = `${operationKey}AdditionalFields`;
+    const additionalFields = dynamicProperties.find((property) => property?.name === additionalFieldsName);
+    if (!additionalFields || !Array.isArray(additionalFields.options)) {
+      return;
+    }
+    internalOptions.forEach((definition) => {
+      const existingIndex = additionalFields.options.findIndex((opt) => opt?.name === definition.name);
+      if (existingIndex >= 0) {
+        additionalFields.options[existingIndex] = { ...additionalFields.options[existingIndex], ...definition };
+      } else {
+        additionalFields.options.push(definition);
+      }
+    });
+  });
+}
 function patchCreateSpecialOfferUI() {
   const operationKey = "marketing_specialOffers_createSpecialOffer";
   const displayOptions = createDisplayOptions("marketing", "specialOffers", operationKey);
@@ -5090,6 +5307,21 @@ patchUpdateBulkQuantitiesUI();
 patchCreateAffiliateUI();
 patchListAffiliatesUI();
 patchListAffiliateLinksUI();
+patchListCitiesAdditionalFields();
+patchListAbandonedCartsAdditionalFields();
+patchListProductsAdditionalFields();
+patchListCustomersAdditionalFields();
+patchListOrdersAdditionalFields();
+patchListPagedAdditionalFieldsForOps([
+  "catalog_brands_listBrands",
+  "catalog_categories_listCategories",
+  "customers_groups_listCustomerGroups",
+  "customers_reviews_listReviews",
+  "finance_payments_listBanks",
+  "finance_taxes_listTaxes",
+  "marketing_specialOffers_listSpecialOffers",
+  "orders_histories_listOrderHistories"
+]);
 patchUpdateAffiliateUI();
 patchCreateSpecialOfferUI();
 patchAffiliateDetailsUI();
@@ -7638,7 +7870,86 @@ function buildRequest(node, meta, itemIndex) {
     body: finalBody
   };
 }
+function extractListRecordsAndMeta(payload) {
+  const pickMeta = (envelope, recordsKey) => {
+    if (!envelope || typeof envelope !== "object") {
+      return {};
+    }
+    const allowedKeys = [
+      "status",
+      "success",
+      "pagination",
+      "message",
+      "error",
+      "errors",
+      "code",
+      "fields",
+      "meta",
+      "links",
+      "backendStatus",
+      "backendError"
+    ];
+    const meta = {};
+    for (const key of Object.keys(envelope)) {
+      if (key === recordsKey || key === "raw" || key === "rawResponse" || key === "body") {
+        continue;
+      }
+      if (allowedKeys.includes(key)) {
+        meta[key] = envelope[key];
+        continue;
+      }
+      if (!allowedKeys.includes(key) && (typeof envelope[key] !== "object" || envelope[key] === null)) {
+        meta[key] = envelope[key];
+      }
+    }
+    return meta;
+  };
+  if (payload && typeof payload === "object" && Array.isArray(payload.data)) {
+    return {
+      isList: true,
+      records: payload.data,
+      meta: pickMeta(payload, "data")
+    };
+  }
+  if (payload && typeof payload === "object" && payload.data && typeof payload.data === "object" && Array.isArray(payload.data.data)) {
+    return {
+      isList: true,
+      records: payload.data.data,
+      meta: pickMeta(payload.data, "data")
+    };
+  }
+  if (Array.isArray(payload)) {
+    return {
+      isList: true,
+      records: payload,
+      meta: pickMeta({}, "data")
+    };
+  }
+  return {
+    isList: false,
+    nonList: payload
+  };
+}
 function formatResponseItems(response, returnMode) {
+  const { isList, records, meta } = extractListRecordsAndMeta(response);
+  if (isList) {
+    const safeMeta = meta && typeof meta === "object" ? meta : {};
+    if (!records || records.length === 0) {
+      return [
+        {
+          __sallaMeta: safeMeta,
+          __isEmpty: true
+        }
+      ];
+    }
+    return records.map((entry) => {
+      const normalized = entry && typeof entry === "object" && !Array.isArray(entry) ? { ...entry } : { value: entry };
+      return {
+        ...normalized,
+        __sallaMeta: safeMeta
+      };
+    });
+  }
   if (returnMode === "fullEnvelope") {
     return [
       {
@@ -7651,23 +7962,11 @@ function formatResponseItems(response, returnMode) {
     ];
   }
   const data = response.data;
-  // Build metadata object for list responses
-  const buildSallaMeta = () => ({
-    status: response.status,
-    ok: response.ok,
-    pagination: response.raw?.pagination ?? response.pagination ?? undefined
-  });
-  // Detect list response: data is an array
   if (Array.isArray(data)) {
-    const meta = buildSallaMeta();
     if (data.length === 0) {
-      // Return meta-only item so downstream nodes still execute
-      return [{ __sallaMeta: meta, __isEmpty: true }];
+      return [];
     }
-    return data.map((record) => {
-      const item = record && typeof record === "object" ? record : { value: record };
-      return { ...item, __sallaMeta: meta };
-    });
+    return data.map((entry) => entry && typeof entry === "object" ? entry : { value: entry });
   }
   if (data && typeof data === "object") {
     return [data];
@@ -7678,6 +7977,809 @@ function formatResponseItems(response, returnMode) {
     }
   ];
 }
+function normalizePaginationNumber(value) {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : void 0;
+  }
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (trimmed === "") {
+      return void 0;
+    }
+    const parsed = Number(trimmed);
+    return Number.isFinite(parsed) ? parsed : void 0;
+  }
+  return void 0;
+}
+function buildAggregatedDistrictsResponse(baseResponse, records, meta, fetchedPages) {
+  const mergedMeta = meta && typeof meta === "object" ? { ...meta } : {};
+  if (fetchedPages > 1) {
+    mergedMeta.fetchedPages = fetchedPages;
+  }
+  if (baseResponse && typeof baseResponse === "object" && baseResponse.data && typeof baseResponse.data === "object" && Array.isArray(baseResponse.data.data)) {
+    const combinedData = { ...baseResponse.data, ...mergedMeta, data: records };
+    return { ...baseResponse, data: combinedData };
+  }
+  if (baseResponse && typeof baseResponse === "object" && Array.isArray(baseResponse.data)) {
+    return { ...baseResponse, data: records, ...mergedMeta };
+  }
+  return { ok: true, status: baseResponse?.status ?? 200, data: records, ...mergedMeta };
+}
+async function fetchAllDistrictsPages(client, operationMeta, request, httpBody) {
+  const maxPages = 200;
+  const baseQuery = request.qs && typeof request.qs === "object" ? { ...request.qs } : {};
+  let page = 1;
+  let fetchedPages = 0;
+  const aggregated = [];
+  let baseMeta = null;
+  let lastMeta = null;
+  let lastResponse = null;
+  while (page <= maxPages) {
+    const response = await client.request({
+      method: operationMeta.method,
+      path: request.path,
+      qs: { ...baseQuery, page },
+      body: httpBody
+    });
+    lastResponse = response;
+    if (!response.ok) {
+      return response;
+    }
+    fetchedPages += 1;
+    const { isList, records, meta } = extractListRecordsAndMeta(response);
+    if (!isList) {
+      return response;
+    }
+    if (baseMeta === null) {
+      baseMeta = meta;
+    }
+    if (meta && Object.keys(meta).length > 0) {
+      lastMeta = meta;
+    }
+    const pageRecords = Array.isArray(records) ? records : [];
+    if (pageRecords.length > 0) {
+      aggregated.push(...pageRecords);
+    }
+    const pagination = meta && typeof meta === "object" && typeof meta.pagination === "object" ? meta.pagination : void 0;
+    const currentPage = normalizePaginationNumber(pagination?.currentPage ?? pagination?.current_page) ?? page;
+    const totalPages = normalizePaginationNumber(pagination?.totalPages ?? pagination?.total_pages);
+    const hasNextLink = !!pagination?.links?.next;
+    if (typeof totalPages === "number" && currentPage >= totalPages) {
+      break;
+    }
+    if (!hasNextLink && pageRecords.length === 0) {
+      break;
+    }
+    page += 1;
+  }
+  const finalMeta = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+  return buildAggregatedDistrictsResponse(lastResponse, aggregated, finalMeta, fetchedPages);
+}
+function buildAggregatedLocationsResponse(baseResponse, records, meta, fetchedPages) {
+  const mergedMeta = meta && typeof meta === "object" ? { ...meta } : {};
+  if (fetchedPages > 1) {
+    mergedMeta.fetchedPages = fetchedPages;
+  }
+  if (baseResponse && typeof baseResponse === "object" && baseResponse.data && typeof baseResponse.data === "object" && Array.isArray(baseResponse.data.data)) {
+    const combinedData = { ...baseResponse.data, ...mergedMeta, data: records };
+    return { ...baseResponse, data: combinedData };
+  }
+  if (baseResponse && typeof baseResponse === "object" && Array.isArray(baseResponse.data)) {
+    return { ...baseResponse, data: records, ...mergedMeta };
+  }
+  return { ok: true, status: baseResponse?.status ?? 200, data: records, ...mergedMeta };
+}
+async function fetchAllLocationsPages(client, operationMeta, request, httpBody) {
+  const maxPages = 200;
+  const baseQuery = request.qs && typeof request.qs === "object" ? { ...request.qs } : {};
+  let page = 1;
+  let fetchedPages = 0;
+  const aggregated = [];
+  let baseMeta = null;
+  let lastMeta = null;
+  let lastResponse = null;
+  const seenIds = /* @__PURE__ */ new Set();
+  let consecutiveNoNew = 0;
+  while (page <= maxPages) {
+    const response = await client.request({
+      method: operationMeta.method,
+      path: request.path,
+      qs: { ...baseQuery, page },
+      body: httpBody
+    });
+    lastResponse = response;
+    if (!response.ok) {
+      return response;
+    }
+    fetchedPages += 1;
+    const { isList, records, meta } = extractListRecordsAndMeta(response);
+    if (!isList) {
+      return response;
+    }
+    if (baseMeta === null) {
+      baseMeta = meta;
+    }
+    if (meta && Object.keys(meta).length > 0) {
+      lastMeta = meta;
+    }
+    const pageRecords = Array.isArray(records) ? records : [];
+    if (pageRecords.length > 0) {
+      aggregated.push(...pageRecords);
+    }
+    let hasTrackableId = false;
+    let newUnique = 0;
+    for (const record of pageRecords) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) {
+        continue;
+      }
+      if (!Object.prototype.hasOwnProperty.call(record, "id")) {
+        continue;
+      }
+      const idValue = record.id;
+      if (idValue === void 0 || idValue === null) {
+        continue;
+      }
+      if (typeof idValue !== "string" && typeof idValue !== "number") {
+        continue;
+      }
+      hasTrackableId = true;
+      const key = String(idValue);
+      if (!seenIds.has(key)) {
+        seenIds.add(key);
+        newUnique += 1;
+      }
+    }
+    if (hasTrackableId) {
+      if (newUnique === 0) {
+        consecutiveNoNew += 1;
+      } else {
+        consecutiveNoNew = 0;
+      }
+      if (consecutiveNoNew >= 2) {
+        break;
+      }
+    } else {
+      consecutiveNoNew = 0;
+    }
+    const pagination = meta && typeof meta === "object" && typeof meta.pagination === "object" ? meta.pagination : void 0;
+    const currentPage = normalizePaginationNumber(pagination?.currentPage ?? pagination?.current_page) ?? page;
+    const totalPages = normalizePaginationNumber(pagination?.totalPages ?? pagination?.total_pages);
+    const hasNextLink = !!pagination?.links?.next;
+    if (typeof totalPages === "number" && currentPage >= totalPages) {
+      break;
+    }
+    if (!hasNextLink && pageRecords.length === 0) {
+      break;
+    }
+    page += 1;
+  }
+  const finalMeta = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+  return buildAggregatedLocationsResponse(lastResponse, aggregated, finalMeta, fetchedPages);
+}
+function buildAggregatedCitiesResponse(baseResponse, records, meta, fetchedPages, fetchedItems, truncated) {
+  const mergedMeta = meta && typeof meta === "object" ? { ...meta } : {};
+  if (typeof fetchedPages === "number" && fetchedPages > 1) {
+    mergedMeta.fetchedPages = fetchedPages;
+    mergedMeta.fetchedItems = typeof fetchedItems === "number" ? fetchedItems : records?.length ?? 0;
+  }
+  if (truncated) {
+    mergedMeta.truncated = true;
+  }
+  if (baseResponse && typeof baseResponse === "object" && baseResponse.data && typeof baseResponse.data === "object" && Array.isArray(baseResponse.data.data)) {
+    const combinedData = { ...baseResponse.data, ...mergedMeta, data: records };
+    return { ...baseResponse, data: combinedData };
+  }
+  if (baseResponse && typeof baseResponse === "object" && Array.isArray(baseResponse.data)) {
+    return { ...baseResponse, data: records, ...mergedMeta };
+  }
+  return { ok: true, status: baseResponse?.status ?? 200, data: records, ...mergedMeta };
+}
+async function fetchSmartCitiesPages(client, operationMeta, request, httpBody, options = {}) {
+  const AUTO_FETCH_MAX_TOTAL = 300;
+  const AUTO_FETCH_MAX_PAGES = 50;
+  const HARD_MAX_PAGES = 200;
+  const HARD_MAX_ITEMS = 3e3;
+  const DEFAULT_LIMIT = 1e3;
+  const returnAll = options?.returnAll === true;
+  const limitValue = normalizePaginationNumber(options?.limit);
+  const effectiveLimit = returnAll ? Math.min(Math.max(limitValue ?? DEFAULT_LIMIT, 1), HARD_MAX_ITEMS) : HARD_MAX_ITEMS;
+  const baseQuery = request.qs && typeof request.qs === "object" ? { ...request.qs } : {};
+  const resolvedPath = request.path;
+  let fetchedPages = 0;
+  let baseMeta = null;
+  let lastMeta = null;
+  let lastResponse = null;
+  let truncated = false;
+  const aggregated = [];
+  const seenIds = /* @__PURE__ */ new Set();
+  let consecutiveNoNew = 0;
+  const firstResponse = await client.request({
+    method: operationMeta.method,
+    path: resolvedPath,
+    qs: { ...baseQuery, page: 1 },
+    body: httpBody
+  });
+  lastResponse = firstResponse;
+  if (!firstResponse.ok) {
+    return firstResponse;
+  }
+  fetchedPages = 1;
+  const firstExtracted = extractListRecordsAndMeta(firstResponse);
+  if (!firstExtracted.isList) {
+    return firstResponse;
+  }
+  baseMeta = firstExtracted.meta;
+  if (firstExtracted.meta && Object.keys(firstExtracted.meta).length > 0) {
+    lastMeta = firstExtracted.meta;
+  }
+  const firstRecords = Array.isArray(firstExtracted.records) ? firstExtracted.records : [];
+  if (firstRecords.length > 0) {
+    aggregated.push(...firstRecords);
+  }
+  const firstPagination = firstExtracted.meta && typeof firstExtracted.meta === "object" && typeof firstExtracted.meta.pagination === "object" ? firstExtracted.meta.pagination : void 0;
+  const total = normalizePaginationNumber(firstPagination?.total);
+  const totalPages = normalizePaginationNumber(firstPagination?.totalPages ?? firstPagination?.total_pages);
+  const hasNextLink = !!firstPagination?.links?.next;
+  const hasMore = typeof totalPages === "number" ? totalPages > 1 : hasNextLink;
+  const shouldAutoFetch = returnAll || typeof total === "number" && typeof totalPages === "number" && total <= AUTO_FETCH_MAX_TOTAL && totalPages <= AUTO_FETCH_MAX_PAGES;
+  if (!shouldAutoFetch) {
+    const limitedMeta = firstExtracted.meta && typeof firstExtracted.meta === "object" ? { ...firstExtracted.meta } : {};
+    if (hasMore) {
+      limitedMeta.__hasMore = true;
+      limitedMeta.__notice = "Large dataset. Set Page to fetch a specific page, or enable Return All with Limit.";
+    }
+    return buildAggregatedCitiesResponse(firstResponse, firstRecords, limitedMeta, fetchedPages, firstRecords.length, false);
+  }
+  if (returnAll && aggregated.length >= effectiveLimit) {
+    if (aggregated.length > effectiveLimit) {
+      aggregated.splice(effectiveLimit);
+    }
+    truncated = typeof total === "number" ? total > effectiveLimit : hasMore;
+    const earlyMeta = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+    const earlyMetaWithNotice = truncated && (!earlyMeta || typeof earlyMeta !== "object" || !earlyMeta.__notice) ? {
+      ...(earlyMeta && typeof earlyMeta === "object" ? earlyMeta : {}),
+      __notice: "Results truncated. Increase Limit or use Page."
+    } : earlyMeta;
+    return buildAggregatedCitiesResponse(firstResponse, aggregated, earlyMetaWithNotice, fetchedPages, aggregated.length, truncated);
+  }
+  if (typeof totalPages === "number" && totalPages <= 1) {
+    return buildAggregatedCitiesResponse(firstResponse, aggregated, lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta, fetchedPages, aggregated.length, false);
+  }
+  for (const record of firstRecords) {
+    if (!record || typeof record !== "object" || Array.isArray(record)) {
+      continue;
+    }
+    if (!Object.prototype.hasOwnProperty.call(record, "id")) {
+      continue;
+    }
+    const idValue = record.id;
+    if (idValue === void 0 || idValue === null) {
+      continue;
+    }
+    if (typeof idValue !== "string" && typeof idValue !== "number") {
+      continue;
+    }
+    seenIds.add(String(idValue));
+  }
+  const maxPages = returnAll ? HARD_MAX_PAGES : AUTO_FETCH_MAX_PAGES;
+  let page = 2;
+  while (page <= maxPages) {
+    const response = await client.request({
+      method: operationMeta.method,
+      path: resolvedPath,
+      qs: { ...baseQuery, page },
+      body: httpBody
+    });
+    lastResponse = response;
+    if (!response.ok) {
+      return response;
+    }
+    fetchedPages += 1;
+    const { isList, records, meta } = extractListRecordsAndMeta(response);
+    if (!isList) {
+      return response;
+    }
+    if (meta && Object.keys(meta).length > 0) {
+      lastMeta = meta;
+    }
+    const pageRecords = Array.isArray(records) ? records : [];
+    if (pageRecords.length > 0) {
+      const remaining = effectiveLimit - aggregated.length;
+      if (remaining <= 0) {
+        truncated = true;
+        break;
+      }
+      if (pageRecords.length > remaining) {
+        aggregated.push(...pageRecords.slice(0, remaining));
+        truncated = true;
+        break;
+      }
+      aggregated.push(...pageRecords);
+    }
+    let hasTrackableId = false;
+    let newUnique = 0;
+    for (const record of pageRecords) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) {
+        continue;
+      }
+      if (!Object.prototype.hasOwnProperty.call(record, "id")) {
+        continue;
+      }
+      const idValue = record.id;
+      if (idValue === void 0 || idValue === null) {
+        continue;
+      }
+      if (typeof idValue !== "string" && typeof idValue !== "number") {
+        continue;
+      }
+      hasTrackableId = true;
+      const key = String(idValue);
+      if (!seenIds.has(key)) {
+        seenIds.add(key);
+        newUnique += 1;
+      }
+    }
+    if (hasTrackableId) {
+      if (newUnique === 0) {
+        consecutiveNoNew += 1;
+      } else {
+        consecutiveNoNew = 0;
+      }
+      if (consecutiveNoNew >= 2) {
+        truncated = true;
+        break;
+      }
+    } else {
+      consecutiveNoNew = 0;
+    }
+    const pagination = meta && typeof meta === "object" && typeof meta.pagination === "object" ? meta.pagination : void 0;
+    const currentPage = normalizePaginationNumber(pagination?.currentPage ?? pagination?.current_page) ?? page;
+    const lastTotalPages = normalizePaginationNumber(pagination?.totalPages ?? pagination?.total_pages);
+    const hasNextLink = !!pagination?.links?.next;
+    if (typeof lastTotalPages === "number" && currentPage >= lastTotalPages) {
+      break;
+    }
+    if (!hasNextLink && pageRecords.length === 0) {
+      break;
+    }
+    if (aggregated.length >= effectiveLimit) {
+      truncated = true;
+      break;
+    }
+    page += 1;
+  }
+  if (page > maxPages) {
+    truncated = true;
+  }
+  const finalMeta = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+  const finalMetaWithNotice = truncated && (!finalMeta || typeof finalMeta !== "object" || !finalMeta.__notice) ? {
+    ...(finalMeta && typeof finalMeta === "object" ? finalMeta : {}),
+    __notice: "Results truncated. Increase Limit or use Page."
+  } : finalMeta;
+  return buildAggregatedCitiesResponse(lastResponse, aggregated, finalMetaWithNotice, fetchedPages, aggregated.length, truncated);
+}
+function buildAggregatedBranchesResponse(baseResponse, records, meta, fetchedPages, fetchedItems, truncated, notice) {
+  const mergedMeta = meta && typeof meta === "object" ? { ...meta } : {};
+  mergedMeta.fetchedPages = typeof fetchedPages === "number" ? fetchedPages : 0;
+  mergedMeta.fetchedItems = typeof fetchedItems === "number" ? fetchedItems : records?.length ?? 0;
+  mergedMeta.truncated = truncated === true;
+  if (notice) {
+    mergedMeta.__notice = notice;
+  }
+  if (baseResponse && typeof baseResponse === "object" && baseResponse.data && typeof baseResponse.data === "object" && Array.isArray(baseResponse.data.data)) {
+    const combinedData = { ...baseResponse.data, ...mergedMeta, data: records };
+    return { ...baseResponse, data: combinedData };
+  }
+  if (baseResponse && typeof baseResponse === "object" && Array.isArray(baseResponse.data)) {
+    return { ...baseResponse, data: records, ...mergedMeta };
+  }
+  return { ok: true, status: baseResponse?.status ?? 200, data: records, ...mergedMeta };
+}
+async function fetchAllBranchesPages(client, operationMeta, request, httpBody) {
+  const MAX_PAGES = 200;
+  const MAX_ITEMS = 3e3;
+  const NOTICE = "Results truncated. Set Page to fetch a specific page.";
+  const baseQuery = request.qs && typeof request.qs === "object" ? { ...request.qs } : {};
+  if (Object.prototype.hasOwnProperty.call(baseQuery, "page")) {
+    delete baseQuery.page;
+  }
+  let fetchedPages = 0;
+  const aggregated = [];
+  const seenIds = /* @__PURE__ */ new Set();
+  let consecutiveNoNew = 0;
+  let truncated = false;
+  let baseMeta = null;
+  let lastMeta = null;
+  let lastResponse = null;
+  const firstResponse = await client.request({
+    method: operationMeta.method,
+    path: request.path,
+    qs: request.qs,
+    body: httpBody
+  });
+  lastResponse = firstResponse;
+  if (!firstResponse.ok) {
+    return firstResponse;
+  }
+  fetchedPages = 1;
+  const firstExtracted = extractListRecordsAndMeta(firstResponse);
+  if (!firstExtracted.isList) {
+    return firstResponse;
+  }
+  baseMeta = firstExtracted.meta;
+  if (firstExtracted.meta && Object.keys(firstExtracted.meta).length > 0) {
+    lastMeta = firstExtracted.meta;
+  }
+  const firstRecords = Array.isArray(firstExtracted.records) ? firstExtracted.records : [];
+  if (firstRecords.length > 0) {
+    for (const record of firstRecords) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) {
+        aggregated.push(record);
+        continue;
+      }
+      if (Object.prototype.hasOwnProperty.call(record, "id")) {
+        const idValue = record.id;
+        if (idValue !== void 0 && idValue !== null && (typeof idValue === "string" || typeof idValue === "number")) {
+          const key = String(idValue);
+          if (seenIds.has(key)) {
+            continue;
+          }
+          seenIds.add(key);
+        }
+      }
+      aggregated.push(record);
+      if (aggregated.length >= MAX_ITEMS) {
+        truncated = true;
+        break;
+      }
+    }
+  }
+  const firstPagination = firstExtracted.meta && typeof firstExtracted.meta === "object" && typeof firstExtracted.meta.pagination === "object" ? firstExtracted.meta.pagination : void 0;
+  const totalPages = normalizePaginationNumber(firstPagination?.totalPages ?? firstPagination?.total_pages);
+  const hasNextLink = !!firstPagination?.links?.next;
+  const hasMore = typeof totalPages === "number" ? totalPages > 1 : hasNextLink;
+  if (aggregated.length >= MAX_ITEMS && hasMore) {
+    const finalMetaEarly = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+    return buildAggregatedBranchesResponse(firstResponse, aggregated.slice(0, MAX_ITEMS), finalMetaEarly, fetchedPages, aggregated.length, true, NOTICE);
+  }
+  if (typeof totalPages === "number" && totalPages <= 1) {
+    const finalMetaSingle = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+    return buildAggregatedBranchesResponse(firstResponse, aggregated, finalMetaSingle, fetchedPages, aggregated.length, false);
+  }
+  let page = 2;
+  while (page <= MAX_PAGES) {
+    if (aggregated.length >= MAX_ITEMS) {
+      truncated = true;
+      break;
+    }
+    const response = await client.request({
+      method: operationMeta.method,
+      path: request.path,
+      qs: { ...baseQuery, page },
+      body: httpBody
+    });
+    lastResponse = response;
+    if (!response.ok) {
+      return response;
+    }
+    fetchedPages += 1;
+    const { isList, records, meta } = extractListRecordsAndMeta(response);
+    if (!isList) {
+      return response;
+    }
+    if (meta && Object.keys(meta).length > 0) {
+      lastMeta = meta;
+    }
+    const pageRecords = Array.isArray(records) ? records : [];
+    let hasTrackableId = false;
+    let newUnique = 0;
+    for (const record of pageRecords) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) {
+        if (aggregated.length >= MAX_ITEMS) {
+          truncated = true;
+          break;
+        }
+        aggregated.push(record);
+        continue;
+      }
+      let isDuplicate = false;
+      if (Object.prototype.hasOwnProperty.call(record, "id")) {
+        const idValue = record.id;
+        if (idValue !== void 0 && idValue !== null && (typeof idValue === "string" || typeof idValue === "number")) {
+          hasTrackableId = true;
+          const key = String(idValue);
+          if (seenIds.has(key)) {
+            isDuplicate = true;
+          } else {
+            seenIds.add(key);
+            newUnique += 1;
+          }
+        }
+      }
+      if (isDuplicate) {
+        continue;
+      }
+      if (aggregated.length >= MAX_ITEMS) {
+        truncated = true;
+        break;
+      }
+      aggregated.push(record);
+    }
+    if (hasTrackableId) {
+      if (newUnique === 0) {
+        consecutiveNoNew += 1;
+      } else {
+        consecutiveNoNew = 0;
+      }
+      if (consecutiveNoNew >= 2) {
+        truncated = true;
+        break;
+      }
+    } else {
+      consecutiveNoNew = 0;
+    }
+    const pagination = meta && typeof meta === "object" && typeof meta.pagination === "object" ? meta.pagination : void 0;
+    const currentPage = normalizePaginationNumber(pagination?.currentPage ?? pagination?.current_page) ?? page;
+    const lastTotalPages = normalizePaginationNumber(pagination?.totalPages ?? pagination?.total_pages);
+    const hasNext = !!pagination?.links?.next;
+    if (typeof lastTotalPages === "number" && currentPage >= lastTotalPages) {
+      break;
+    }
+    if (!hasNext && pageRecords.length === 0) {
+      break;
+    }
+    if (aggregated.length >= MAX_ITEMS) {
+      truncated = true;
+      break;
+    }
+    page += 1;
+  }
+  if (page > MAX_PAGES) {
+    truncated = true;
+  }
+  const finalMeta = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+  return buildAggregatedBranchesResponse(lastResponse, aggregated.slice(0, MAX_ITEMS), finalMeta, fetchedPages, aggregated.length, truncated, truncated ? NOTICE : void 0);
+}
+function buildAggregatedPagedListResponse(baseResponse, records, meta, options = {}) {
+  const mergedMeta = meta && typeof meta === "object" ? { ...meta } : {};
+  if (options.includeFetchMeta) {
+    mergedMeta.fetchedPages = typeof options.fetchedPages === "number" ? options.fetchedPages : 0;
+    mergedMeta.fetchedItems = typeof options.fetchedItems === "number" ? options.fetchedItems : records?.length ?? 0;
+  }
+  if (options.hasMore) {
+    mergedMeta.__hasMore = true;
+  }
+  if (options.truncated) {
+    mergedMeta.truncated = true;
+  }
+  if (options.notice) {
+    mergedMeta.__notice = options.notice;
+  }
+  if (baseResponse && typeof baseResponse === "object" && baseResponse.data && typeof baseResponse.data === "object" && Array.isArray(baseResponse.data.data)) {
+    const combinedData = { ...baseResponse.data, ...mergedMeta, data: records };
+    return { ...baseResponse, data: combinedData };
+  }
+  if (baseResponse && typeof baseResponse === "object" && Array.isArray(baseResponse.data)) {
+    return { ...baseResponse, data: records, ...mergedMeta };
+  }
+  return { ok: true, status: baseResponse?.status ?? 200, data: records, ...mergedMeta };
+}
+async function fetchSmartPagedListPages(client, operationMeta, request, httpBody, options = {}) {
+  const AUTO_FETCH_MAX_TOTAL = 300;
+  const AUTO_FETCH_MAX_PAGES = 50;
+  const HARD_MAX_PAGES = 200;
+  const HARD_MAX_ITEMS = 3e3;
+  const DEFAULT_LIMIT = 1e3;
+  const NOTICE_LARGE = "Large dataset. Set Page to fetch a specific page, or enable Return All with Limit.";
+  const NOTICE_TRUNCATED = "Results truncated. Increase Limit or use Page.";
+  const noticeLarge = typeof options?.noticeLarge === "string" && options.noticeLarge.trim() !== "" ? options.noticeLarge : NOTICE_LARGE;
+  const noticeTruncated = typeof options?.noticeTruncated === "string" && options.noticeTruncated.trim() !== "" ? options.noticeTruncated : NOTICE_TRUNCATED;
+  const returnAll = options?.returnAll === true;
+  const limitValue = normalizePaginationNumber(options?.limit);
+  const effectiveLimit = returnAll ? Math.min(Math.max(limitValue ?? DEFAULT_LIMIT, 1), HARD_MAX_ITEMS) : HARD_MAX_ITEMS;
+  const baseQuery = request.qs && typeof request.qs === "object" ? { ...request.qs } : {};
+  if (Object.prototype.hasOwnProperty.call(baseQuery, "page")) {
+    delete baseQuery.page;
+  }
+  let fetchedPages = 0;
+  const aggregated = [];
+  const seenIds = /* @__PURE__ */ new Set();
+  let consecutiveNoNew = 0;
+  let truncated = false;
+  let baseMeta = null;
+  let lastMeta = null;
+  let lastResponse = null;
+  const firstResponse = await client.request({
+    method: operationMeta.method,
+    path: request.path,
+    qs: request.qs,
+    body: httpBody
+  });
+  lastResponse = firstResponse;
+  if (!firstResponse.ok) {
+    return firstResponse;
+  }
+  fetchedPages = 1;
+  const firstExtracted = extractListRecordsAndMeta(firstResponse);
+  if (!firstExtracted.isList) {
+    return firstResponse;
+  }
+  baseMeta = firstExtracted.meta;
+  if (firstExtracted.meta && Object.keys(firstExtracted.meta).length > 0) {
+    lastMeta = firstExtracted.meta;
+  }
+  const firstRecords = Array.isArray(firstExtracted.records) ? firstExtracted.records : [];
+  if (firstRecords.length > 0) {
+    for (const record of firstRecords) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) {
+        aggregated.push(record);
+        continue;
+      }
+      if (Object.prototype.hasOwnProperty.call(record, "id")) {
+        const idValue = record.id;
+        if (idValue !== void 0 && idValue !== null && (typeof idValue === "string" || typeof idValue === "number")) {
+          const key = String(idValue);
+          if (seenIds.has(key)) {
+            continue;
+          }
+          seenIds.add(key);
+        }
+      }
+      aggregated.push(record);
+      if (aggregated.length >= effectiveLimit) {
+        truncated = true;
+        break;
+      }
+    }
+  }
+  const firstPagination = firstExtracted.meta && typeof firstExtracted.meta === "object" && typeof firstExtracted.meta.pagination === "object" ? firstExtracted.meta.pagination : void 0;
+  const total = normalizePaginationNumber(firstPagination?.total);
+  const totalPages = normalizePaginationNumber(firstPagination?.totalPages ?? firstPagination?.total_pages);
+  const hasNextLink = !!firstPagination?.links?.next;
+  const hasMore = typeof totalPages === "number" ? totalPages > 1 : hasNextLink;
+  const shouldAutoFetch = returnAll || typeof total === "number" && typeof totalPages === "number" && total <= AUTO_FETCH_MAX_TOTAL && totalPages <= AUTO_FETCH_MAX_PAGES;
+  if (!shouldAutoFetch) {
+    const limitedMeta = firstExtracted.meta && typeof firstExtracted.meta === "object" ? { ...firstExtracted.meta } : {};
+    return buildAggregatedPagedListResponse(firstResponse, firstRecords, limitedMeta, {
+      includeFetchMeta: false,
+      hasMore,
+      notice: hasMore ? noticeLarge : void 0
+    });
+  }
+  if (returnAll && aggregated.length >= effectiveLimit && hasMore) {
+    const finalMetaEarly = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+    return buildAggregatedPagedListResponse(firstResponse, aggregated.slice(0, effectiveLimit), finalMetaEarly, {
+      includeFetchMeta: true,
+      fetchedPages,
+      fetchedItems: aggregated.length,
+      truncated: true,
+      notice: noticeTruncated
+    });
+  }
+  if (typeof totalPages === "number" && totalPages <= 1) {
+    const finalMetaSingle = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+    return buildAggregatedPagedListResponse(firstResponse, aggregated, finalMetaSingle, {
+      includeFetchMeta: true,
+      fetchedPages,
+      fetchedItems: aggregated.length,
+      truncated: false
+    });
+  }
+  const maxPages = returnAll ? HARD_MAX_PAGES : AUTO_FETCH_MAX_PAGES;
+  let page = 2;
+  while (page <= maxPages) {
+    if (aggregated.length >= effectiveLimit) {
+      truncated = true;
+      break;
+    }
+    const response = await client.request({
+      method: operationMeta.method,
+      path: request.path,
+      qs: { ...baseQuery, page },
+      body: httpBody
+    });
+    lastResponse = response;
+    if (!response.ok) {
+      return response;
+    }
+    fetchedPages += 1;
+    const { isList, records, meta } = extractListRecordsAndMeta(response);
+    if (!isList) {
+      return response;
+    }
+    if (meta && Object.keys(meta).length > 0) {
+      lastMeta = meta;
+    }
+    const pageRecords = Array.isArray(records) ? records : [];
+    let hasTrackableId = false;
+    let newUnique = 0;
+    for (const record of pageRecords) {
+      if (!record || typeof record !== "object" || Array.isArray(record)) {
+        if (aggregated.length >= effectiveLimit) {
+          truncated = true;
+          break;
+        }
+        aggregated.push(record);
+        continue;
+      }
+      let isDuplicate = false;
+      if (Object.prototype.hasOwnProperty.call(record, "id")) {
+        const idValue = record.id;
+        if (idValue !== void 0 && idValue !== null && (typeof idValue === "string" || typeof idValue === "number")) {
+          hasTrackableId = true;
+          const key = String(idValue);
+          if (seenIds.has(key)) {
+            isDuplicate = true;
+          } else {
+            seenIds.add(key);
+            newUnique += 1;
+          }
+        }
+      }
+      if (isDuplicate) {
+        continue;
+      }
+      if (aggregated.length >= effectiveLimit) {
+        truncated = true;
+        break;
+      }
+      aggregated.push(record);
+    }
+    if (hasTrackableId) {
+      if (newUnique === 0) {
+        consecutiveNoNew += 1;
+      } else {
+        consecutiveNoNew = 0;
+      }
+      if (consecutiveNoNew >= 2) {
+        truncated = true;
+        break;
+      }
+    } else {
+      consecutiveNoNew = 0;
+    }
+    const pagination = meta && typeof meta === "object" && typeof meta.pagination === "object" ? meta.pagination : void 0;
+    const currentPage = normalizePaginationNumber(pagination?.currentPage ?? pagination?.current_page) ?? page;
+    const lastTotalPages = normalizePaginationNumber(pagination?.totalPages ?? pagination?.total_pages);
+    const hasNext = !!pagination?.links?.next;
+    if (typeof lastTotalPages === "number" && currentPage >= lastTotalPages) {
+      break;
+    }
+    if (!hasNext && pageRecords.length === 0) {
+      break;
+    }
+    if (aggregated.length >= effectiveLimit) {
+      truncated = true;
+      break;
+    }
+    page += 1;
+  }
+  if (page > maxPages) {
+    truncated = true;
+  }
+  const finalMeta = lastMeta && Object.keys(lastMeta).length > 0 ? lastMeta : baseMeta;
+  return buildAggregatedPagedListResponse(lastResponse, aggregated.slice(0, effectiveLimit), finalMeta, {
+    includeFetchMeta: true,
+    fetchedPages,
+    fetchedItems: aggregated.length,
+    truncated,
+    notice: truncated ? noticeTruncated : void 0
+  });
+}
+const SMART_PAGED_LIST_OPERATION_KEYS = /* @__PURE__ */ new Set([
+  "carts_abandonedCarts_listAbandonedCarts",
+  "catalog_brands_listBrands",
+  "catalog_categories_listCategories",
+  "customers_groups_listCustomerGroups",
+  "customers_reviews_listReviews",
+  "finance_payments_listBanks",
+  "finance_taxes_listTaxes",
+  "marketing_specialOffers_listSpecialOffers",
+  "orders_histories_listOrderHistories",
+  "orders_core_listOrders",
+  "products_core_listProducts",
+  "customers_core_listCustomers"
+]);
 function buildSallaErrorSummary(backendEnvelope) {
   if (!backendEnvelope || typeof backendEnvelope !== "object") {
     return undefined;
@@ -7904,7 +9006,99 @@ var SallaActions = class {
           body: httpBody
         });
       }
-      const response = await client.request({
+      const isListBranchesOperation = operationKey === "branches_core_listBranches";
+      const isListDistrictsOperation = operationKey === "locations_districts_listDistricts";
+      const isListCitiesOperation = operationKey === "locations_cities_listCities";
+      const isListCountriesOperation = operationKey === "locations_countries_listCountries";
+      const isListOrdersOperation = operationKey === "orders_core_listOrders";
+      const isListProductsOperation = operationKey === "products_core_listProducts";
+      const isListCustomersOperation = operationKey === "customers_core_listCustomers";
+      const isSmartPagedListOperation = SMART_PAGED_LIST_OPERATION_KEYS.has(operationKey);
+      let shouldAutoPaginateBranches = false;
+      let shouldAutoPaginateSmartList = false;
+      let smartListReturnAll = false;
+      let smartListLimit = void 0;
+      let smartListNoticeLarge = void 0;
+      let smartListNoticeTruncated = void 0;
+      let smartListRequest = request;
+      let shouldAutoPaginateDistricts = false;
+      let shouldAutoPaginateCities = false;
+      let shouldAutoPaginateCountries = false;
+      let citiesReturnAll = false;
+      let citiesLimit = void 0;
+      if (isListBranchesOperation) {
+        const additionalFieldsName = operationMeta.additionalFieldsName ?? "branches_core_listBranchesAdditionalFields";
+        const additionalFields = additionalFieldsName ? this.getNodeParameter(additionalFieldsName, itemIndex, {}) : {};
+        const pageValue = additionalFields && typeof additionalFields === "object" ? additionalFields.page : void 0;
+        shouldAutoPaginateBranches = pageValue === void 0 || pageValue === null || pageValue === "";
+      }
+      if (isSmartPagedListOperation) {
+        const additionalFieldsName = operationMeta.additionalFieldsName ?? `${operationKey}AdditionalFields`;
+        const additionalFields = additionalFieldsName ? this.getNodeParameter(additionalFieldsName, itemIndex, {}) : {};
+        const pageValue = additionalFields && typeof additionalFields === "object" ? additionalFields.page : void 0;
+        const returnAllValue = additionalFields && typeof additionalFields === "object" ? additionalFields.returnAll : void 0;
+        const limitValue = additionalFields && typeof additionalFields === "object" ? additionalFields.limit : void 0;
+        const explicitPage = normalizePaginationNumber(request.qs?.page ?? pageValue);
+        shouldAutoPaginateSmartList = explicitPage === void 0;
+        smartListReturnAll = shouldAutoPaginateSmartList && returnAllValue === true;
+        smartListLimit = limitValue;
+      }
+      if (isListOrdersOperation && shouldAutoPaginateSmartList) {
+        smartListNoticeTruncated = "Results truncated. Decrease filters, increase Limit (max 3000), or use Page.";
+        smartListRequest = {
+          ...request,
+          qs: { ...(request.qs ?? {}), page: 1 }
+        };
+      }
+      if (isListProductsOperation && shouldAutoPaginateSmartList) {
+        smartListNoticeLarge = "Large dataset. Set Page to fetch a specific page, or enable Return All with Limit (max 3000).";
+        smartListNoticeTruncated = "Results truncated. Increase Limit (max 3000), add filters, or use Page.";
+        smartListRequest = {
+          ...request,
+          qs: { ...(request.qs ?? {}), page: 1 }
+        };
+      }
+      if (isListCustomersOperation && shouldAutoPaginateSmartList) {
+        smartListNoticeLarge = "Large dataset. Set Page to fetch a specific page, or enable Return All with Limit (max 3000).";
+        smartListNoticeTruncated = "Results truncated. Increase Limit (max 3000), add filters, or use Page.";
+        smartListRequest = {
+          ...request,
+          qs: { ...(request.qs ?? {}), page: 1 }
+        };
+      }
+      if (isListDistrictsOperation) {
+        const additionalFieldsName = operationMeta.additionalFieldsName ?? "locations_districts_listDistrictsAdditionalFields";
+        const additionalFields = additionalFieldsName ? this.getNodeParameter(additionalFieldsName, itemIndex, {}) : {};
+        const pageValue = additionalFields && typeof additionalFields === "object" ? additionalFields.page : void 0;
+        shouldAutoPaginateDistricts = pageValue === void 0 || pageValue === null || pageValue === "";
+      }
+      if (isListCitiesOperation) {
+        const additionalFieldsName = operationMeta.additionalFieldsName ?? "locations_cities_listCitiesAdditionalFields";
+        const additionalFields = additionalFieldsName ? this.getNodeParameter(additionalFieldsName, itemIndex, {}) : {};
+        const pageValue = additionalFields && typeof additionalFields === "object" ? additionalFields.page : void 0;
+        const returnAllValue = additionalFields && typeof additionalFields === "object" ? additionalFields.returnAll : void 0;
+        const limitValue = additionalFields && typeof additionalFields === "object" ? additionalFields.limit : void 0;
+        const explicitPage = normalizePaginationNumber(request.qs?.page ?? pageValue);
+        shouldAutoPaginateCities = explicitPage === void 0;
+        citiesReturnAll = shouldAutoPaginateCities && returnAllValue === true;
+        citiesLimit = limitValue;
+      }
+      if (isListCountriesOperation) {
+        const additionalFieldsName = operationMeta.additionalFieldsName ?? "locations_countries_listCountriesAdditionalFields";
+        const additionalFields = additionalFieldsName ? this.getNodeParameter(additionalFieldsName, itemIndex, {}) : {};
+        const pageValue = additionalFields && typeof additionalFields === "object" ? additionalFields.page : void 0;
+        const explicitPage = normalizePaginationNumber(request.qs?.page ?? pageValue);
+        shouldAutoPaginateCountries = explicitPage === void 0;
+      }
+      const response = shouldAutoPaginateBranches ? await fetchAllBranchesPages(client, operationMeta, request, httpBody) : shouldAutoPaginateSmartList ? await fetchSmartPagedListPages(client, operationMeta, smartListRequest, httpBody, {
+        returnAll: smartListReturnAll,
+        limit: smartListLimit,
+        noticeLarge: smartListNoticeLarge,
+        noticeTruncated: smartListNoticeTruncated
+      }) : shouldAutoPaginateDistricts ? await fetchAllDistrictsPages(client, operationMeta, request, httpBody) : shouldAutoPaginateCities ? await fetchSmartCitiesPages(client, operationMeta, request, httpBody, {
+        returnAll: citiesReturnAll,
+        limit: citiesLimit
+      }) : shouldAutoPaginateCountries ? await fetchAllLocationsPages(client, operationMeta, request, httpBody) : await client.request({
         method: operationMeta.method,
         path: request.path,
         qs: request.qs,
@@ -7999,5 +9193,6 @@ var SallaActions = class {
 0 && (module.exports = {
   SallaActions
 });
+
 
 

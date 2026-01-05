@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-n8ndesigner-salla-n8nai",
-  "version": "0.3.163",
+  "version": "0.3.175",
   "description": "Salla nodes for n8n (Actions + Triggers)",
   "license": "MIT",
   "type": "commonjs",

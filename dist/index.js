@@ -315,3 +315,18 @@ var SallaActionsApi = class {
   createSallaActionsClient,
   isDuplicateEvent
 });
+
+// Export nodes/credentials for n8n runtime
+const SallaActionsNode = require("./nodes/Actions/SallaActions.node.js");
+const SallaTriggerNode = require("./nodes/Triggers/SallaTrigger.node.js");
+const SallaActionsApiCredentials = require("./credentials/SallaActionsApi.credentials.js");
+module.exports = {
+  ...module.exports,
+  nodes: [
+    SallaActionsNode.SallaActions ?? SallaActionsNode.default,
+    SallaTriggerNode.SallaTrigger ?? SallaTriggerNode.default
+  ],
+  credentials: [
+    SallaActionsApiCredentials.SallaActionsApi ?? SallaActionsApiCredentials.default
+  ]
+};
